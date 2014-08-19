@@ -1,1 +1,9 @@
 Welcome to the virtual-classroom wiki!
+
+virtual-classrom is a tool for working using GitHub classrooms in group sessions at the university. It creates teams such that the students can correct each others exercises.
+
+The program is used through start_group.py which has some standard parameters. These should be altered to fit the class you are teaching. Then if you just want to start a group and set up some collaboration you simply write
+
+python start_group.py
+
+But first you need to register attendance.
