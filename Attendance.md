@@ -1,4 +1,3 @@
-##Attendance
 In the first group session you should create a list over all students on the form
 
 `- // <full-name> // <username GitHub> // <email>` 
