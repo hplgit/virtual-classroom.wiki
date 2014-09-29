@@ -10,7 +10,7 @@ default_parameters.txt. Then you can run
 `./scripts/get-info-google-spreadsheet.py`
 
 and it will get all the information in the correct format in the folder Attendance. Now you only 
-need to maintain database on google drive.
+need to maintain database on Google drive.
 
 ###Initialize
 Now it's time to make a repo for each student in the course. Now we can use another script
@@ -18,29 +18,29 @@ Now it's time to make a repo for each student in the course. Now we can use anot
 `./scripts/copy-attendance-file.py`
 
 This gives you a file 'Attendance/\<course\>-YYYY-MM-DD.txt'. You now have to open this file and register 
-that all students are pressent (use search and replace). Now run
+that all students are present (use search and replace). Now run
 
 `python start_group.py --i True`
 
-This will only initialize the class so it will only create repositories for thoes how does not have it.
+This will only initialize the class so it will only create repositories for those how does not have it.
 
 *Note: Running this script will send out an email to each student, you should have a 
 look at message_new_student.rst first.*
 
 ###Start a group
-Now that the students have worked and pushed some exersices it is time to set up 
+Now that the students have worked and pushed some exercises it is time to set up 
 groups such that the students can review the code. Now you simply run
 
 `./scripts/copy-attendance-file.py`
 
-Register the students that are pressent and run
+Register the students that are present and run
 
 `python start_group.py`
 
 *Note: Running this script will send out an email to each student, you should have a 
 look at message_collaboration.rst first.*
 
-After the students have pushed some feedback or are done you can rewoke the access by
+After the students have pushed some feedback or are done you can revoke the access by
 running
 
 `python start_group.py --e True`
