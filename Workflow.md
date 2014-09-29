@@ -3,7 +3,7 @@ A suggested workflow for virtual-classroom.
 
 ###Get info about students
 First step is to get a list of the students with email and github username. 
-If you use [this google form](form) (important that the order of the questions stays the same)
+If you use [this google form](https://docs.google.com/forms/d/1fbPXMzw9-HKkqS_0IkGPkONsSg0C0wqtTiRSbP_mpGI/viewform) (important that the order of the questions stays the same)
 and rename your spreadsheet with responses to be called the same as your course in 
 default_parameters.txt. Then you can run
 
