@@ -1,0 +1,3 @@
+The classroom on GitHub is assumed to be named \<university\>-\<course\>, the team for each student is called \<full name\>, the repository for each student is called \<course\>-\<first name\> and the teams for collaboration are called Team-\<number\>. All of this is created automatically by virtual-classrom except for the name of the classroom on GitHub.
+
+See [parameters](https://github.com/hplgit/virtual-classroom/wiki/Parameters) and the section about default parameters to see how to make it work for your course.
