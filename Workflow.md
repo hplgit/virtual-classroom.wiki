@@ -17,7 +17,7 @@ Now it's time to make a repo for each student in the course. Now we can use anot
 
 `./scripts/copy-attendance-file.py`
 
-This gives you a file 'Attendance/<course>-YYYY-MM-DD.txt'. You now have to open this file and register 
+This gives you a file 'Attendance/\<course\>-YYYY-MM-DD.txt'. You now have to open this file and register 
 that all students are pressent (use search and replace). Now run
 
 `python start_group.py --i True`
@@ -50,7 +50,7 @@ The groups session is over and you want to read through the feedbacks:
 
 `python start_group.py --F True`
 
-During this program you will be asked to give the name of the project and what the feedbackfiles are called. This will give you a folder <course>_all_feedbacks/<project name>/ under this it's four interesting files.
+During this program you will be asked to give the name of the project and what the feedbackfiles are called. This will give you a folder \<course\>_all_feedbacks/\<project name\>/ under this it's four interesting files.
 
 1. Folder with all students that passed.
 2. Folder with all students that did not get approved.
