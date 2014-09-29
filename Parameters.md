@@ -10,8 +10,8 @@ In the file default_parameters.txt it is stored the default values for
 * max_students
 * filepath
 
-This makes it easier to switch beetwen courses and to adapt it to your needs. University and course are 
-self explanitory, see Max students and Filepath to attendance under for explanation. You can also
+This makes it easier to switch between courses and to adapt it to your needs. University and course are 
+self-explanatory, see Max students and Filepath to attendance under for explanation. You can also
 change these by adding the flag --u, --c, --m or --f.
 
 ####Initialize class
@@ -32,10 +32,10 @@ The default number of students per group is 3. If you want to change this to 5 y
 *Note:* If the number of max students is lager than the number of students then one team with access to all students is created. But this is not well tested!
 
 ####Filepath to attendance
-The attendance file for the group may be lokated another place than Attendance. To give this path you can do that by change it in default_parameters.txt or by the flag --students_file.
+The attendance file for the group may be located another place than Attendance. To give this path you can do that by change it in default_parameters.txt or by the flag --students_file.
 
 ####Get all repos
-If you would like to get alle repos and brows through the code, simply add --r as a flag. This could take some time. If you want to store the repos in another file you use the flag --get_repos_filepath.
+If you would like to get all repos and browse through the code, simply add --r as a flag. This could take some time. If you want to store the repos in another file you use the flag --get_repos_filepath.
 
 ####Get all feedback
 Obtain the feedback by adding the flagg --F. During this program you will be asked to give the name of the project and what the feedbackfiles are called. This will give you a folder \<course\>_all_feedbacks/\<project name\>/ under this it's four interesting files.
