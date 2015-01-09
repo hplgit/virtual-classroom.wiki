@@ -30,7 +30,7 @@ Running
 ./scripts/copy-attendance-file.py
 ```
 
-gives you a file `Attendance/\<course\>-YYYY-MM-DD.txt`.
+gives you a file `Attendance/<course>-YYYY-MM-DD.txt`.
 Open this file and check
 that all students in the course are featured
 in the file. Then run
@@ -56,26 +56,45 @@ the exercises. To this end, run
 ./scripts/copy-attendance-file.py
 ```
 
-Register the students that are present and run
+Register the students that are present [hpl: How? What does the
+script above do?] and run
 
-`python start_group.py`
+```bash
+python start_group.py
+```
 
-*Note: Running this script will send out an email to each student, you should have a
-look at message_collaboration.rst first.*
+*Note: Running this script will send out an email to each student
+based on the template file `message_collaboration.rst first`.
+Examine this template first such that it has the right information.*
 
-After the students have pushed some feedback or are done you can revoke the access by
+After the students are done with the assessments (e.g., by pushing
+files with feedback back to the repository),
+you can set repositories back to the private state again by
 running
 
-`python start_group.py --e True`
+```bash
+python start_group.py --e True
+```
 
-###Getting the feedback
-The groups session is over and you want to read through the feedbacks:
+### Examining the feedback files
 
-`python start_group.py --F True`
+If student groups write their feedback in files, you can examine
+these files to assess the quality of the feedback by running
 
-During this program you will be asked to give the name of the project and what the feedbackfiles are called. This will give you a folder \<course\>_all_feedbacks/\<project name\>/ under this it's four interesting files.
+```bash
+python start_group.py --F True
+```
 
-1. Folder with all students that passed.
-2. Folder with all students that did not get approved.
-3. A file with all students what have not gotten any feedback.
-4. A file with all students that may have cheated.
+This scripts prompts you for the name of the project and what the feedback
+files are called (make sure you demand the students to follow some
+naming convention for the feedback files).
+The script gives give you a folder
+`<course>_all_feedbacks/<project name>`
+with the following contents:
+
+1. folder with all students that passed (got their work approved)
+2. folder with all students that failed
+3. a file with all students what have not received any feedback
+4. a file with all students that may have cheated
+
+[hpl: What does 4 mean?]
