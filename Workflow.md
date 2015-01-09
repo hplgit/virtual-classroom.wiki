@@ -1,43 +1,66 @@
-##Workflow
-A suggested workflow for virtual-classroom.
+## Workflow
 
-###Get info about students
-First step is to get a list of the students with email and github username. 
-If you use [this google form](https://docs.google.com/forms/d/1fbPXMzw9-HKkqS_0IkGPkONsSg0C0wqtTiRSbP_mpGI/viewform) (important that the order of the questions stays the same)
-and rename your spreadsheet with responses to be called the same as your course in 
-default_parameters.txt. Then you can run
+Below is a suggested workflow for using virtual-classroom.
 
-`./scripts/get-info-google-spreadsheet.py`
+### Get info about students
 
-and it will get all the information in the correct format in the folder Attendance. Now you only 
-need to maintain database on Google drive.
+First step is to get a list of the students with
+their emails and github usernames.
+If you use [this google form](https://docs.google.com/forms/d/1fbPXMzw9-HKkqS_0IkGPkONsSg0C0wqtTiRSbP_mpGI/viewform) (important that the order of the questions stays the same!)
+and rename the resulting spreadsheet with responses
+to be called the same as your `course` name in the file
+`default_parameters.txt`, you can just run
 
-###Initialize
-Now it's time to make a repo for each student in the course. Now we can use another script
+```bash
+./scripts/get-info-google-spreadsheet.py
+```
 
-`./scripts/copy-attendance-file.py`
+to get all the information about students
+in the correct format in the folder `Attendance`. Now you only
+need to maintain the database on Google drive.
+[hpl: What does this mean? What files on Google drive?]
 
-This gives you a file 'Attendance/\<course\>-YYYY-MM-DD.txt'. You now have to open this file and register 
-that all students are present (use search and replace). Now run
+### Initialize
 
-`python start_group.py --i True`
+Each student in the course must have her/his own repository.
+This can be automatically created.
+Running
 
-This will only initialize the class so it will only create repositories for those how does not have it.
+```bash
+./scripts/copy-attendance-file.py
+```
 
-*Note: Running this script will send out an email to each student, you should have a 
-look at message_new_student.rst first.*
+gives you a file `Attendance/\<course\>-YYYY-MM-DD.txt`.
+Open this file and check
+that all students in the course are featured
+in the file. Then run
 
-###Start a group
-Now that the students have worked and pushed some exercises it is time to set up 
-groups such that the students can review the code. Now you simply run
+```bash
+python start_group.py --i True
+```
 
-`./scripts/copy-attendance-file.py`
+This script will only create repositories for those how do not
+already have it.
+
+*Note: Running this script will send out an email to each student,
+based on the template in the file `message_new_student.rst`. Make
+sure this template contains the messages you want to send out.*
+
+### Start a group
+
+When students have accomplished their exercises and pushed files
+to their repositories, it is time for creating groups to assess
+the exercises. To this end, run
+
+```bash
+./scripts/copy-attendance-file.py
+```
 
 Register the students that are present and run
 
 `python start_group.py`
 
-*Note: Running this script will send out an email to each student, you should have a 
+*Note: Running this script will send out an email to each student, you should have a
 look at message_collaboration.rst first.*
 
 After the students have pushed some feedback or are done you can revoke the access by
