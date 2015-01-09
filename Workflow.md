@@ -20,7 +20,7 @@ in the correct format in the folder `Attendance`. Now you only
 need to maintain the database on Google drive.
 [hpl: What does this mean? What files on Google drive?]
 
-### Initialize
+### Initialize repositories
 
 Each student in the course must have her/his own repository.
 This can be automatically created.
@@ -46,7 +46,7 @@ already have it.
 based on the template in the file `message_new_student.rst`. Make
 sure this template contains the messages you want to send out.*
 
-### Start a group
+### Start assessment groups
 
 When students have accomplished their exercises and pushed files
 to their repositories, it is time for creating groups to assess
@@ -76,7 +76,7 @@ running
 python start_group.py --e True
 ```
 
-### Examining the feedback files
+### Examine the feedback files
 
 If student groups write their feedback in files, you can examine
 these files to assess the quality of the feedback by running
@@ -97,4 +97,5 @@ with the following contents:
 3. a file with all students what have not received any feedback
 4. a file with all students that may have cheated
 
+[hpl: What are in the folders with passed or failed?]
 [hpl: What does 4 mean?]
