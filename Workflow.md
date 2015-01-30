@@ -26,15 +26,25 @@ and rename the spread sheet where responses are stored, on google drive, to be c
 ./scripts/get-info-google-spreadsheet.py
 ```
 
-to get all the information about students in the correct format in the folder `Attendance`.
-Now you only need to maintain the response spread sheet on google disk and you can update the
-list of students by rerunning the command.
+to get all the information about students in the correct format in the file 
+`Attendance/\<course\>-student_base.txt`. This file is now refered to as the student base.
+Now you only need to maintain the response spread sheet on google disk and you can 
+update the list of students by rerunning the command.
 
 The expected format of the attendance file is
 
 present (X / anything else) // Name // email // GitHub username // rank (optional)
 
 ### Register pressens
+Now that you have a list of students, it is time to tick of who is pressent. To copy the
+student base run
+
+```bash
+./scripts/copy-attendance-file.py
+```
+this gives you a new file at `filepath` from default_parameters.txt. Now open this file and change the
+"-" to "X" if the person is pressent. If you are starting a mandatory assignment or it does not matter who
+is pressent, simply set X on all the students (a regex might be smart). Then store the file, and get ready to start the group.
 
 
 ### Initialize repositories
@@ -42,13 +52,6 @@ present (X / anything else) // Name // email // GitHub username // rank (optiona
 Each student in the course must have her/his own repository.
 This can be automatically created.
 Running
-
-```bash
-./scripts/copy-attendance-file.py
-```
-
-gives you a file `Attendance/<course>-YYYY-MM-DD.txt` (or `filepath` from `default_parameters.txt`).
-Open this file and check that all students in the course are featured in the file. Then run
 
 ```bash
 python start_group.py --i True
@@ -67,21 +70,16 @@ email will be sendt if email is set to false*
 
 When students have accomplished their exercises and pushed files
 to their repositories, it is time for creating groups to assess
-the work. To this end, run
-
-```bash
-./scripts/copy-attendance-file.py
-```
-
-Register the students that are present [hpl: How? What does the
-script above do?] and run
+their work. To this end, run
 
 ```bash
 python start_group.py
 ```
+This script also initializes the students that are not initialized, but then their repositories
+will be empty for the assesment.
 
 *Note: Running this script will send out an email to each student
-based on the template file `message_collaboration.rst first`.
+based on the template file `message_collaboration.rst`.
 Examine this template first such that it has the right information.*
 
 After the students are done with the assessments (e.g., by pushing
@@ -112,7 +110,6 @@ with the following contents:
 1. folder with all students that passed (got their work approved)
 2. folder with all students that failed
 3. a file with all students what have not received any feedback
-4. a file with all students that may have cheated
 
-[hpl: What are in the folders with passed or failed?]
-[hpl: What does 4 mean?]
+In the folder 1 and 2 all the feedback files are stored as \<full_name_of_the_student\>.txt. The third 
+folder contains a list of those how did not contain a feedbackfile. This could be due to students not following the naming convention or students actually not giving a feedback.
