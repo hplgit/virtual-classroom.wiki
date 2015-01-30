@@ -42,6 +42,19 @@ get 4 members.
 in the class, one team with access to all repos is created.
 (But this is not well tested!)
 
+
+### Email
+It you do not want to send emails to the students when you have created new groups or 
+created repositories for the student then set `--email False`. This is not recommanded, but
+sometimes github proviedes enough information with their notification emails.
+
+*Note: Some students may have turned of notifications from GitHub.*
+
+
+### Rank
+It is posibole to spread "good" and "bad" students on each group. The rank is from 1 to 3
+where 1 is a top student and 3 is poor student. You have to manually enter this in the \<course\>-student_base.txt or on the [spread sheet on google drive](https://github.com/hplgit/virtual-classroom/wiki/Workflow#get-info-about-students). If rank is set to True then one top student and one poor student is put on each team and then the mediocre students fill up the rest of the group as far this is possible. This is set with the flag `--rank True` or `False`. 
+
 #### Filepath to attendance
 
 The attendance file for the group may be located another place than in
