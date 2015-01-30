@@ -33,7 +33,7 @@ update the list of students by rerunning the command.
 
 The expected format of the attendance file is
 
-present (X / anything else) // Name // email // GitHub username // rank (optional)
+present (X / anything else) // Name // GitHub username // email // rank (optional)
 
 ### Register pressens
 Now that you have a list of students, it is time to tick of who is pressent. To copy the
