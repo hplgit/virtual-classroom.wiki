@@ -1,4 +1,4 @@
-Below is a suggested workflow for using virtual-classroom.
+Below is a suggested workflow for using virtual-classroom. This assumes a basic understanding of GitHub, for a short intro to teams, classrooms and repositories see [GitHub](https://github.com/hplgit/virtual-classroom/wiki/GitHub)
 
 ### Set up 
 
@@ -12,7 +12,7 @@ To make it easy to change between courses and store your prefered settings you o
 - rank:\<True, False\>
 - mail:\<True, False\>
 
-The \<university\> and \<course\> name are related to the name of your repo, see [naming convensions](https://github.com/hplgit/virtual-classroom/wiki/Naming-convention) 
+The \<university\> and \<course\> name are related to the name of your classroom, see [naming convensions](https://github.com/hplgit/virtual-classroom/wiki/Naming-convention) 
 for more information. For more information about each parameter see [parameters](https://github.com/hplgit/virtual-classroom/wiki/Parameters).
 
 
@@ -104,12 +104,12 @@ This scripts prompts you for the name of the project and what the feedback
 files are called (make sure you demand the students to follow some
 naming convention for the feedback files).
 The script gives give you a folder
-`<course>_all_feedbacks/<project name>`
+`\<course\>_all_feedbacks/\<project name\>`
 with the following contents:
 
 1. folder with all students that passed (got their work approved)
 2. folder with all students that failed
-3. a file with all students what have not received any feedback
+3. a file with all students that have not received any feedback
 
-In the folder 1 and 2 all the feedback files are stored as \<full_name_of_the_student\>.txt. The third 
-folder contains a list of those how did not contain a feedbackfile. This could be due to students not following the naming convention or students actually not giving a feedback.
+In folder 1 and 2 all the feedback files are stored as \<full_name_of_the_student\>.txt. The third 
+folder contains a list of the repos that did not contain a feedbackfile. This could be due to students not following the naming convention or students actually not giving a feedback.
