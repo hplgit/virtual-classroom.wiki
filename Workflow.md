@@ -36,15 +36,15 @@ The expected format of the attendance file is
 present (X / anything else) // Name // GitHub username // email // rank (optional)
 
 ### Register pressens
-Now that you have a list of students, it is time to tick of who is pressent. To copy the
+Now that you have a list of students, it is time to tick of who is present. To copy the
 student base run
 
 ```bash
 ./scripts/copy-attendance-file.py
 ```
 this gives you a new file at `filepath` from default_parameters.txt. Now open this file and change the
-"-" to "X" if the person is pressent. If you are starting a mandatory assignment or it does not matter who
-is pressent, simply set X on all the students (a regex might be smart). Then store the file, and get ready to start the group.
+"-" to "X" if the person is present. If you are starting a mandatory assignment or it does not matter who
+is present, simply set X on all the students (a regex might be smart). Then store the file, and get ready to start the group.
 
 
 ### Initialize repositories
@@ -76,7 +76,7 @@ their work. To this end, run
 python start_group.py
 ```
 This script also initializes the students that are not initialized, but then their repositories
-will be empty for the assesment.
+will be empty for the assessment.
 
 *Note: Running this script will send out an email to each student
 based on the template file `message_collaboration.rst`.
