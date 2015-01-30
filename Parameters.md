@@ -1,50 +1,32 @@
-
-[hpl: One needs a definition of terminology here, e.g., *team* with
-pointer to GitHub classroom doc. *attendance file*, *feedback file*
-are other terms that are not defined. Maybe the Workflow wiki should
-define terms, and the text here is just more technical information.]
-
-#### Default parameters
-
-The file `default_parameters.txt` contains default values for
-
-* university
-* course
-* max_students
-* filepath
-
-This makes it easier to switch between courses and to adapt
-virtual-classroom to your needs. University and course are
-self-explanatory, see Max students and Filepath to attendance under
-for explanation [hpl: What does this mean?].
-You can also set the four parameters above through command-line
-options using the flags
-`--u`, `--c`, `--m`, and `--f`.
+This assumes a basic understanding of GitHub, for a short intro to teams, classrooms and repositories see [GitHub](https://github.com/hplgit/virtual-classroom/wiki/GitHub). It is also recommended to read about the [workflow](https://github.com/hplgit/virtual-classroom/wiki/Workflow) first. Some of the following parameters can also be set in `default_parameters.txt` see [set up](https://github.com/hplgit/virtual-classroom/wiki/Workflow#set-up)
 
 #### Initialize class
 
 To initialize a class without starting any groups you can add the
 `--i` or `--initialize` option.  This will create a team `<full name>`
 (i.e., the student's entire name) with admin permission to a
-repository `<course>-<first name>` for each student.  The GitHub
-username provided [hpl: Provided where? Will the teachers have access
-to this repo?]  is then added to this team.  Information about the new
-repo and short a intro to git is sent to each student, based on the
-template in the file `message_new_student.rst`.
+repository `<course>-<first name>` for each student. The GitHub
+username provided (see [get info about students](https://github.com/hplgit/virtual-classroom/wiki/Workflow#get-info-about-students)) is then added as a member of this team. Information about the new
+repository and short a intro to git is sent to each student, based on the
+template in the file `message_new_student.rst`. Remember that all admins users of the classroom
+will have full access to all teams and repositories  in the classroom.
 
-If you do not add the initialize flag and one or all of the student is
-not "initialized" the virtual-classroom will still create a team and a
-repository for the student. The only difference is that no groups will
-be created. [hpl: This paragraph didn't make sense to me.]
+If you do not add the initialize flag and one, or all, of the students are
+not "initialized" (e.g. do not have a repository in the classroom) 
+the virtual-classroom will still create a team and a
+repository for the student. The only difference is that no groups (collaboration for assesment of
+other students) will be created.
+
 
 #### End student group
 
-Before you start a new group session you need to end the previous.
-[hpl: Need more precise definition of what it means to end a group.]
+Before you start a new group session you need to end the previous, (e.g. delete 
+the old teams with access to other students repositories).
 If you want to end a group you can add
 the option `--e` or `--end-group`.
 This will remove all teams on the form `Team-<number>`.
-[hpl: And set repos back to private?]
+[hpl: And set repos back to private? awb:The repos where never set to public, only added to a team where other students have access]
+
 
 #### Maximum students
 
@@ -67,32 +49,20 @@ the `Attendance` folder.  To specify the path of the attendance file
 you can change the pathname in the `default_parameters.txt` file or
 you can use the flag `--students_file path`.
 
-#### Get all repos
+#### Clone all repos
 
-[hpl: What does it mean to "get all the repos"?]
-If you would like to get all repos and browse through the code, simply
+If you would like to clone all repos and browse through the code, simply
 add the `--r` option. This operation may take some time.
-If you want to store the
-repos in another file you use the flag `--get_repos_filepath`.
-[hpl: Store repos in a file??]
+If you want to store the repos in another file you can use the flag 
+`--get_repos_filepath path`. The default value is to clone all repos in 
+`\<course\>_all_repos` in the folder from where you invoke the progam. The new
+path is also relative from where you execute the program.
 
-#### Get all feedback
 
-[hpl: The text here is the same as in Workflows so we don't need to
-copy it.]
+#### Get all feedbacks
+Read about [get all feedbacks](https://github.com/hplgit/virtual-classroom/wiki/Workflow#examine-the-feedback-files).
 
-The `--F` flag collects information about the feedback files.
-The script will prompt you for the name of the project and
-what the feedback files are called.
-This will give you a folder
-`<course>_all_feedbacks/<project name>` under this it's four interesting files.
-
-1. Folder with all students that passed.
-2. Folder with all students that did not get approved.
-3. A file with all students what have not gotten any feedback.
-4. A file with all students that may have cheated.
-
-If you want to store the files some other place you can use the flag --get_feedback_filepath to give an alternative path.
+If you want to store the files some other place can use the flag --get_feedback_filepath to give an alternative path.
 
 ### Quick help
 
@@ -102,4 +72,3 @@ script you can run
 ```bash
 python start_group.py -h
 ```
-
