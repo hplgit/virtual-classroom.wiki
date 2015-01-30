@@ -7,14 +7,14 @@ To initialize a class without starting any groups you can add the
 (i.e., the student's entire name) with admin permission to a
 repository `<course>-<first name>` for each student. The GitHub
 username provided (see [get info about students](https://github.com/hplgit/virtual-classroom/wiki/Workflow#get-info-about-students)) is then added as a member of this team. Information about the new
-repository and short a intro to git is sent to each student, based on the
+repository and a short intro to git is sent to each student, based on the
 template in the file `message_new_student.rst`. Remember that all admins users of the classroom
-will have full access to all teams and repositories  in the classroom.
+will have full access to all teams and repositories in the classroom.
 
 If you do not add the initialize flag and one, or all, of the students are
 not "initialized" (e.g. do not have a repository in the classroom) 
 the virtual-classroom will still create a team and a
-repository for the student. The only difference is that no groups (collaboration for assesment of
+repository for the student. The only difference is that no groups (collaboration for assessment of
 other students) will be created.
 
 
@@ -46,19 +46,19 @@ in the class, one team with access to all repos is created.
 ### Email
 It you do not want to send emails to the students when you have created new groups or 
 created repositories for the student then set `--email False`. This is not recommanded, but
-sometimes github proviedes enough information with their notification emails.
+sometimes github provides enough information with their notification emails.
 
 *Note: Some students may have turned of notifications from GitHub.*
 
 
 ### Rank
-It is posibole to spread "good" and "bad" students on each group. The rank is from 1 to 3
+It is possible to spread "good" and "bad" students on each group. The rank is from 1 to 3
 where 1 is a top student and 3 is poor student. You have to manually enter this in the \<course\>-student_base.txt or on the [spread sheet on google drive](https://github.com/hplgit/virtual-classroom/wiki/Workflow#get-info-about-students). If rank is set to True then one top student and one poor student is put on each team and then the mediocre students fill up the rest of the group as far this is possible. This is set with the flag `--rank True` or `False`. 
 
 #### Filepath to attendance
 
 The attendance file for the group may be located another place than in
-the `Attendance` folder.  To specify the path of the attendance file
+the `Attendance` folder. To specify the path of the attendance file
 you can change the pathname in the `default_parameters.txt` file or
 you can use the flag `--students_file path`.
 
