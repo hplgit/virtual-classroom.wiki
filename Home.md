@@ -2,11 +2,11 @@
 
 virtual-classrom is a tool for using GitHub classrooms in
 group sessions in university courses. Each student has a
-private repository for exercises and projects for that course. With
+private repository for exercises and projects for a specific course. With
 a virtual-classroom script you can open up the private repository
 for a (small) group of students who can then assess files
 in the repository, write feedback, and push back to the repository.
-Afterwards, the repository are made private again. This setup
+Afterwards, the repository is made private again. This setup
 allows for student groups to assess other students' works and
 enables feedback on a large set of projects without scaling up
 the number of teaching assistants and lecturers.

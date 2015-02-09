@@ -1,4 +1,15 @@
-This assumes a basic understanding of GitHub, for a short intro to teams, classrooms and repositories see [GitHub](https://github.com/hplgit/virtual-classroom/wiki/GitHub). It is also recommended to read about the [workflow](https://github.com/hplgit/virtual-classroom/wiki/Workflow) first. Some of the following parameters can also be set in `default_parameters.txt` see [set up](https://github.com/hplgit/virtual-classroom/wiki/Workflow#set-up)
+This document assumes a basic understanding of GitHub, for a short
+intro to teams, classrooms and repositories see the [GitHub classroom
+info
+page](https://github.com/hplgit/virtual-classroom/wiki/GitHub). It is
+also recommended to read about the
+[workflow](https://github.com/hplgit/virtual-classroom/wiki/Workflow)
+first. Some of the following parameters can also be set in
+the file `default_parameters.txt` see [set
+up](https://github.com/hplgit/virtual-classroom/wiki/Workflow#set-up).
+
+The following text describes the various parameters used in the
+`start_group.py` script.
 
 #### Initialize class
 
@@ -12,7 +23,7 @@ template in the file `message_new_student.rst`. Remember that all admins users o
 will have full access to all teams and repositories in the classroom.
 
 If you do not add the initialize flag and one, or all, of the students are
-not "initialized" (e.g. do not have a repository in the classroom) 
+not "initialized" (e.g. do not have a repository in the classroom)
 the virtual-classroom will still create a team and a
 repository for the student. The only difference is that no groups (collaboration for assessment of
 other students) will be created.
@@ -20,7 +31,7 @@ other students) will be created.
 
 #### End student group
 
-Before you start a new group session you need to end the previous, (e.g. delete 
+Before you start a new group session you need to end the previous, (e.g. delete
 the old teams with access to other students repositories).
 If you want to end a group you can add
 the option `--e` or `--end-group`.
@@ -44,18 +55,22 @@ in the class, one team with access to all repos is created.
 
 
 ### Email
-It you do not want to send emails to the students when you have created new groups or 
-created repositories for the student then set `--email False`. This is not recommanded, but
-sometimes github provides enough information with their notification emails.
 
-*Note: Some students may have turned of notifications from GitHub.*
+It you do not want to send emails to the students when you have
+created new groups or created repositories for the student then set
+`--email False`. This is not recommanded, but sometimes github
+provides enough information to new users of a repo
+with the notification email.
+
+*Note: Some students may have turned off notifications from GitHub.*
 
 
 ### Rank
-It is possible to spread "good" and "bad" students on each group. The rank is from 1 to 3
-where 1 is a top student and 3 is poor student. You have to manually enter this in the \<course\>-student_base.txt or on the [spread sheet on google drive](https://github.com/hplgit/virtual-classroom/wiki/Workflow#get-info-about-students). If rank is set to True then one top student and one poor student is put on each team and then the mediocre students fill up the rest of the group as far this is possible. This is set with the flag `--rank True` or `False`. 
 
-#### Filepath to attendance
+It is possible to spread "good" and "bad" students on each group. The rank is from 1 to 3
+where 1 is a top student and 3 is a weak student. You have to manually enter this in the `<course>-student_base.txt` or on the [spread sheet on google drive](https://github.com/hplgit/virtual-classroom/wiki/Workflow#get-info-about-students). If rank is set to True then one top student and one weak student is put on each team and then the mediocre students fill up the rest of the group as far this is possible. This is set with the flag `--rank True` or `False`.
+
+#### Filepath to the attendance file
 
 The attendance file for the group may be located another place than in
 the `Attendance` folder. To specify the path of the attendance file
@@ -66,16 +81,17 @@ you can use the flag `--students_file path`.
 
 If you would like to clone all repos and browse through the code, simply
 add the `--r` option. This operation may take some time.
-If you want to store the repos in another file you can use the flag 
-`--get_repos_filepath path`. The default value is to clone all repos in 
-`\<course\>_all_repos` in the folder from where you invoke the progam. The new
+If you want to store the repos in another file you can use the flag
+`--get_repos_filepath path`. The default value is to clone all repos in
+`<course>_all_repos` in the folder from where you invoke the progam. The new
 path is also relative from where you execute the program.
 
 
 #### Get all feedbacks
+
 Read about [get all feedbacks](https://github.com/hplgit/virtual-classroom/wiki/Workflow#examine-the-feedback-files).
 
-If you want to store the files some other place can use the flag --get_feedback_filepath to give an alternative path.
+If you want to store the files some other place can use the flag `--get_feedback_filepath` to give an alternative path.
 
 ### Quick help
 
