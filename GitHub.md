@@ -3,7 +3,7 @@ This is a short intro to the different terms used in *GitHub classrooms*.
 
 ### Repositories
 
-A repository is the place where your important files are stored. A version control system tracks changes in the repository such that you can monitor the history of files, roll back to previous versions, see who did what when, etc. Repositories are ideal for collaboration. Contrary to simple solutions like Dropbox and Google Drive, a repository with version control makes it easy for multiple people to edit files at the same time and automatically merge the changes (well, sometimes automatic merge is impossible, but the merge tools are quite smart).
+A repository is the place where your important files are stored. A version control system tracks changes in the repository such that you can monitor the history of files, roll back to previous versions, see who did what when, etc. Repositories are ideal for collaboration. Contrary to simple solutions like Dropbox and Google Drive, a repository with version control makes it easy for multiple people to edit files at the same time and automatically merge the changes (well, sometimes automatic merge is impossible, but the merge tools are amazingly smart).
 
 ### Teams
 
