@@ -2,15 +2,13 @@ Below is a suggested workflow for using virtual-classroom. This assumes a basic 
 
 ### Configuration
 
-To make it easy to change between different courses and store your prefered settings, there is a configuration file `default_parameters.txt` for each course. In this file you can set the following parameters.
+To make it easy to change between different courses and store your preferred settings, there is a configuration file `default_parameters.txt` for each course. In this file you can set the following parameters.
 
 - university:\<university\>
 - course:\<course\>
 - max_students:\<(int) max number of student in each group\>
-- filepath:\<filepath to where the list of students are located, for example Attendance/INF5620-%s-%s-%s.txt will be Attendance/INF5620-YYYY-MM-DD.txt\>
 - smtp:\<google, uio\>
 - rank:\<True, False\>
-- mail:\<True, False\>
 
 The \<university\> and \<course\> name are related to the name of your classroom, see the [Naming convensions](https://github.com/hplgit/virtual-classroom/wiki/Naming-convention) wiki
 for more information. For more information about each parameter see the [Parameters](https://github.com/hplgit/virtual-classroom/wiki/Parameters) wiki.
@@ -18,44 +16,34 @@ for more information. For more information about each parameter see the [Paramet
 
 ### Get info about students
 
-The first step is to get a list of the students with their emails and
-GitHub usernames. You can provide this as you like, but for an
-effective workflow the following is suggested.  If you use [this
-google
-form](https://docs.google.com/forms/d/1fbPXMzw9-HKkqS_0IkGPkONsSg0C0wqtTiRSbP_mpGI/viewform)
-(important that the order of the questions stays the same!)  and
-rename the spread sheet file where responses are stored (on Google
-Drive) to be called the same as your `course` name in the file
-`default_parameters.txt`, then you can just run
+The first step is to get a list of students with their emails, university usernames and Github usernames.
+University usernames can also be replaced by any unique identifier containing
+no special characters. You can provide the data as you like, but for an effective workflow the following is suggested.
+If you create a Google form where the students can fill out their name, university username, Github username and email,
+in that order, then you can easily download the responses and convert them to the students file format for virtual classroom.
 
-```bash
-./scripts/get-info-google-spreadsheet.py
+Simply save the responses to Google Drive and export as a csv file. Then running an interactive python interpreter you can do
 ```
-
-to get all the information about students in the correct format in the
-file `Attendance/<course>-student_base.txt`. This file is now refered
-to as the student base.  Hereafter, you only need to maintain the response
-spread sheet on the Google Drive disk and you can update the list of students by
-rerunning the command.
+>>> from virtual_classroom.utils import create_students_file_from_csv
+>>> create_students_file_from_csv(csv_filename="exportedCsvFile.csv")
+```
+The students file will be saved to `students_base.txt` in your current directory. If you do not want this default filename you
+may supply the `output_filename` argument to the `create_students_file_from_csv` function.
 
 The expected format of the attendance file is a tabular format with
 `//` as delimiter between columns:
 
 ```
-present (X / anything else) // Name // GitHub username // email // rank (optional)
+Attendance (X / anything else) // Name // GitHub username // email // rank (optional)
 ```
 
 ### Register presence
 
 Given the list of students, you can tick off who is
 present in the classroom and ready for participating in a mutual
-assessment session. First, copy the student base file by running
+assessment session. First, copy the student base file.
 
-```bash
-./scripts/copy-attendance-file.py
-```
-This command gives you a new file whose name is specified by `filepath` in `default_parameters.txt`. Open this file and change the
-dash "-" at the beginning of a line to an "X" if the person is present.
+Open this file and change the dash "-" at the beginning of a line to an "X" if the person is present.
 If you are starting a mandatory assignment or it does not matter who
 is present, simply set X on all the students (a regex might be smart to do this fast). Then store the file, and you are ready to start the assessment session.
 
@@ -65,17 +53,54 @@ is present, simply set X on all the students (a regex might be smart to do this 
 Each student in the course must have her/his own private repository.
 This can be automatically created by
 
-```bash
-python start_group.py --i True
+```
+>>> from virtual_classroom.classroom import Classroom
+>>> classroom = Classroom("students_base.txt")
 ```
 
-This script will only create repositories for those how do not
+Replace `students_base.txt` with the name of your students file. This will create a private repository for every
+student marked as present (with an "X" in the students file). If you wish to do this or anything else for every student
+in the students file regardless of them being present, then do
+
+```
+>>> from virtual_classroom.classroom import Classroom
+>>> classroom = Classroom("students_base.txt", ignore_present=True)
+```
+
+This script will only create repositories for those who do not
 already have one.
 
-*Note: Running this script will send out an email to each student,
-based on the template in the file `message_new_student.rst`. Make
-sure this template contains the messages you want to send out. No
-email will be sendt if email is set to false* (`--email False` option).
+From now on, whenever you need to do anything with the classroom students in the classroom, simply
+copy the students file and mark the students you want. Then initialize with
+
+```
+>>> from virtual_classroom.classroom import Classroom
+>>> classroom = Classroom("current_students.txt")
+```
+
+For the rest of this page it is assumed that you have assigned `classroom` in one of the ways above.
+
+
+### Sending out emails
+
+You can send emails to all present students by running
+
+```
+>>> classroom.email_students("new_student_template.rst", subject="Welcome to the course")
+```
+
+Replace `new_student_template.rst` with whichever email template you want. 
+Virtual classroom uses the template rendering engine [jinja2](http://jinja.pocoo.org/docs/2.9/).
+
+The parameters available by default to the template is the classroom and student. 
+Take a look at `examples/old_flow/message_new_student.rst` and `examples/old_flow/message_collaboration.rst` for two
+examples. To preview the email formatting run
+
+```
+>>> classroom.preview_email("template.rst")
+```
+
+Using the `webbrowser` package a browser window will open with a preview of how the email will render for one student.
 
 
 ### Start assessment groups
@@ -84,15 +109,18 @@ When students have accomplished their exercises and pushed files
 to their repositories, it is time for creating groups to assess
 the students' work. To this end, run
 
-```bash
-python start_group.py
 ```
-(This script also creates the student repos that are not initialized, but then their repositories
-will be empty for the assessment.)
+>>> classroom.start_peer_review()
+```
 
-*Note: Running this script will send out an email to each student
-based on the template file `message_collaboration.rst`.
-Examine this template first such that it has the right information.*
+If you wish to send an email to the groups, then use
+
+```
+>>> classroom.email_review_groups("new_group.rst", subject="You have been assigned a group.")
+```
+
+*Note: The `start_peer_review` and `email_review_groups` calls must be run in the same session,
+because the group information is not persistent and will be lost after the session.* 
 
 After the students are done with the assessments (e.g., by pushing
 files with feedback back to the repository or having given appropriate
@@ -100,32 +128,6 @@ oral feedback),
 the teacher can set repositories back to the private state again by
 running
 
-```bash
-python start_group.py --e True
 ```
-
-### Examine the feedback files
-
-If student groups write their feedback in files, you can examine
-these files to check the quality of the feedback by running
-
-```bash
-python start_group.py --F True
+>>> classroom.end_peer_review()
 ```
-
-This script prompts you for the name of the project and what the feedback
-files are called (make sure you demand the students to follow some
-naming convention for the feedback files).
-The script gives give you a folder
-`<course>_all_feedbacks/<project name>`
-with the following contents:
-
-1. folder with all students that passed (got their work approved)
-2. folder with all students that failed
-3. a file with all students that have not received any feedback
-
-In folder 1 and 2 all the feedback files are stored as
-`<full_name_of_the_student>.txt`. The third folder contains a list of
-the repos that did not contain a feedback file. This could be due to
-students not following the naming convention or students actually not
-giving a feedback.
