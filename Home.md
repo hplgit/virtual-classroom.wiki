@@ -1,6 +1,6 @@
 ## Welcome to the virtual-classroom wiki!
 
-*virtual-classroom* is a tool for using GitHub classrooms
+*virtual-classroom* is a tool for using GitHub organizations
 in university courses where students are to assess each others
 exercises. The idea is that every student has a
 private repository for all exercises in a course. Students are then
@@ -44,7 +44,5 @@ all work: computer programs, project reports, and data.
 
 Read about how to use the virtual-classroom tool from start to end in the [Workflow](https://github.com/hplgit/virtual-classroom/wiki/Workflow) document.
 
-The `start_group.py` script is the key script in virtual-classroom.
-It sets up groups of students and emails
-every student the necessary information to clone repos.
-The [Parameters](https://github.com/hplgit/virtual-classroom/wiki/Parameters) document describes the parameters that can be set in this script.
+Under examples/old_flow there is a complete workflow of how to use virtual-classroom in a course. Here the `manage_group.py` script is the key script in virtual-classroom. It sets up groups of students and emails
+every student the necessary information to clone repos. The [Parameters](https://github.com/hplgit/virtual-classroom/wiki/Parameters) document describes the parameters that can be set in this script.
